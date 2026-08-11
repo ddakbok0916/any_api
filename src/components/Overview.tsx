@@ -1,4 +1,4 @@
-import { ArrowRight, Binary, BookOpen, Earth, FlaskConical, Globe2, Layers3, Sparkles } from 'lucide-react'
+import { ArrowRight, Atom, Binary, BookOpen, Building2, CloudSun, Earth, FlaskConical, Layers3, LibraryBig, Radio, Sparkles } from 'lucide-react'
 import { useMemo, type CSSProperties } from 'react'
 import { fallbackSignals } from '../data/fallbacks'
 import { useFeed } from '../hooks/useFeed'
@@ -15,6 +15,15 @@ const streams = [
   { name: 'OPEN FOOD FACTS', meta: '식품 정보', color: '#ffbd6e' },
   { name: 'WORLD BANK', meta: '국가 지표', color: '#77b9ff' },
   { name: 'WIKIDATA', meta: '지식 그래프', color: '#8ce0d0' },
+  { name: 'OPEN-METEO', meta: '날씨와 대기질', color: '#62d9ff' },
+  { name: 'NASA POWER', meta: '태양과 기후', color: '#ffe27a' },
+  { name: 'PUBCHEM', meta: '분자와 화합물', color: '#8ce0d0' },
+  { name: 'WIKIMEDIA', meta: '세계의 관심', color: '#ffffff' },
+  { name: 'OPEN LIBRARY', meta: '책과 저자', color: '#ffb78b' },
+  { name: 'CROSSREF', meta: '논문 메타데이터', color: '#a9b9ff' },
+  { name: 'ARTIC', meta: '공개 미술품', color: '#f4a5ca' },
+  { name: 'OPENSTREETMAP', meta: '도시 공간', color: '#77d68c' },
+  { name: 'OPENSKY', meta: '항공 흐름', color: '#93bfff' },
 ]
 
 export function Overview({ onNavigate }: { onNavigate: (view: ViewKey) => void }) {
@@ -30,17 +39,17 @@ export function Overview({ onNavigate }: { onNavigate: (view: ViewKey) => void }
         <div className="hero-copy">
           <div className="hero-kicker"><span />LIVE WORLD INDEX · {new Date().getFullYear()}</div>
           <h1>지금 이 순간,<br /><em>세계는 데이터로 움직입니다.</em></h1>
-          <p>자연재해부터 한 점의 오래된 그림까지. 서로 떨어져 있던 8개의 공개 데이터셋을 하나의 살아있는 아틀라스로 연결했습니다.</p>
+          <p>자연재해부터 공기의 흐름, 분자와 논문, 도시의 하늘까지. 서로 떨어져 있던 17개의 공개 데이터 소스를 하나의 살아있는 아틀라스로 연결했습니다.</p>
           <div className="hero-actions">
             <button className="primary-action" onClick={() => onNavigate('earth')}>세계 탐사 시작 <ArrowRight size={18} /></button>
             <button className="ghost-action" onClick={() => onNavigate('culture')}>오늘의 발견 보기</button>
           </div>
         </div>
-        <div className="data-orbit" aria-label="8개 데이터 소스 연결 시각화">
+        <div className="data-orbit" aria-label="17개 데이터 소스 연결 시각화">
           <div className="orbit orbit-one" />
           <div className="orbit orbit-two" />
           <div className="orbit orbit-three" />
-          <div className="globe-core"><Earth size={42} /><strong>8</strong><small>LIVE SOURCES</small></div>
+          <div className="globe-core"><Earth size={42} /><strong>17</strong><small>LIVE SOURCES</small></div>
           {streams.map((stream, index) => <span key={stream.name} className={`orbit-node node-${index + 1}`} style={{ '--node-color': stream.color } as CSSProperties} title={stream.name} />)}
           <div className="orbit-label label-a">KNOWLEDGE</div>
           <div className="orbit-label label-b">PLANET</div>
@@ -82,7 +91,7 @@ export function Overview({ onNavigate }: { onNavigate: (view: ViewKey) => void }
       </section>
 
       <section className="overview-section source-section">
-        <SectionTitle eyebrow="OPEN DATA CONSTELLATION" title="8개의 창으로 세계를 읽습니다" />
+        <SectionTitle eyebrow="OPEN DATA CONSTELLATION" title="17개의 창으로 세계를 읽습니다" />
         <div className="source-grid">
           {streams.map((stream, index) => (
             <article key={stream.name} style={{ '--stream-color': stream.color } as CSSProperties}>
@@ -98,15 +107,19 @@ export function Overview({ onNavigate }: { onNavigate: (view: ViewKey) => void }
       <section className="overview-section journey-section">
         <SectionTitle eyebrow="CURATED JOURNEYS" title="어디에서 시작할까요?" />
         <div className="journey-grid">
-          <button onClick={() => onNavigate('life')} className="journey-card life-card"><FlaskConical /><span>01 · BIOSPHERE</span><h3>우리 곁에 기록된<br />생명의 흔적</h3><p>실제 관측 위치와 사진으로 만나는 생물 다양성</p><ArrowRight /></button>
-          <button onClick={() => onNavigate('culture')} className="journey-card culture-card"><BookOpen /><span>02 · ARCHIVE</span><h3>시대와 대륙을<br />건너는 이미지</h3><p>박물관과 도서관이 공개한 인류의 시각 기록</p><ArrowRight /></button>
-          <button onClick={() => onNavigate('society')} className="journey-card society-card"><Globe2 /><span>03 · SOCIETY</span><h3>숫자로 읽는<br />한 국가의 시간</h3><p>인구, 경제, 수명, 연결성이 만든 변화의 궤적</p><ArrowRight /></button>
-          <button onClick={() => onNavigate('knowledge')} className="journey-card knowledge-card"><Binary /><span>04 · KNOWLEDGE</span><h3>하나의 질문에서<br />뻗어가는 세계</h3><p>연결된 지식 항목을 따라가는 관계형 탐사</p><ArrowRight /></button>
+          <button onClick={() => onNavigate('climate')} className="journey-card climate-card"><CloudSun /><span>01 · ATMOSPHERE</span><h3>도시 위를 흐르는<br />공기와 에너지</h3><p>날씨, 대기질, 태양 복사량을 하나의 시간축으로</p><ArrowRight /></button>
+          <button onClick={() => onNavigate('molecules')} className="journey-card molecule-card"><Atom /><span>02 · MOLECULES</span><h3>일상을 구성하는<br />보이지 않는 구조</h3><p>이름 하나로 열어보는 화합물과 분자의 세계</p><ArrowRight /></button>
+          <button onClick={() => onNavigate('research')} className="journey-card research-card"><LibraryBig /><span>03 · RESEARCH</span><h3>책장과 논문,<br />미술관의 교차점</h3><p>하나의 검색어로 세 개의 아카이브를 동시에 탐색</p><ArrowRight /></button>
+          <button onClick={() => onNavigate('pulse')} className="journey-card attention-card"><Radio /><span>04 · ATTENTION</span><h3>지금 세계가<br />궁금해하는 것</h3><p>언어권별 위키백과 조회 흐름으로 읽는 관심의 지도</p><ArrowRight /></button>
+          <button onClick={() => onNavigate('city')} className="journey-card city-card"><Building2 /><span>05 · URBAN</span><h3>도시의 공간과<br />머리 위의 이동</h3><p>공공시설과 항공 신호가 함께 그리는 도시의 단면</p><ArrowRight /></button>
+          <button onClick={() => onNavigate('life')} className="journey-card life-card"><FlaskConical /><span>06 · BIOSPHERE</span><h3>우리 곁에 기록된<br />생명의 흔적</h3><p>실제 관측 위치와 사진으로 만나는 생물 다양성</p><ArrowRight /></button>
+          <button onClick={() => onNavigate('culture')} className="journey-card culture-card"><BookOpen /><span>07 · ARCHIVE</span><h3>시대와 대륙을<br />건너는 이미지</h3><p>박물관과 도서관이 공개한 인류의 시각 기록</p><ArrowRight /></button>
+          <button onClick={() => onNavigate('knowledge')} className="journey-card knowledge-card"><Binary /><span>08 · KNOWLEDGE</span><h3>하나의 질문에서<br />뻗어가는 세계</h3><p>연결된 지식 항목을 따라가는 관계형 탐사</p><ArrowRight /></button>
         </div>
       </section>
 
       <section className="closing-banner">
-        <div><Sparkles /><span>ONE PLANET · EIGHT LENSES</span></div>
+        <div><Sparkles /><span>ONE PLANET · SEVENTEEN SOURCES</span></div>
         <h2>데이터를 찾는 대신,<br /><em>세계의 맥락을 발견하세요.</em></h2>
         <button onClick={() => onNavigate('earth')}>탐사 시작 <Layers3 size={18} /></button>
       </section>

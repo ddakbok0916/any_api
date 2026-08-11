@@ -1,6 +1,6 @@
 # ORBITA — World Data Atlas
 
-서버와 데이터베이스 없이 8개의 공개 API를 브라우저에서 직접 연결하는 정적 데이터 탐사 플랫폼입니다.
+서버와 데이터베이스 없이 17개의 공개 API를 브라우저에서 직접 연결하는 정적 데이터 탐사 플랫폼입니다.
 
 ## 연결된 공개 데이터
 
@@ -12,6 +12,15 @@
 - Open Food Facts — 식품 성분과 영양 정보
 - World Bank Indicators — 국가별 사회 지표
 - Wikidata SPARQL — 연결 지식 그래프
+- Open-Meteo — 날씨, 대기질, 자외선
+- NASA POWER — 태양 복사량과 기후
+- PubChem — 화합물과 분자 구조
+- Wikimedia Analytics — 언어권별 관심 주제
+- Open Library — 도서, 저자, 표지
+- Crossref — 논문과 학술 메타데이터
+- Art Institute of Chicago — 공개 미술 작품
+- OpenStreetMap Overpass — 도시 공공시설과 녹지
+- OpenSky — 익명 항공기 위치 신호
 
 즐겨찾기는 브라우저의 `localStorage`에만 저장됩니다. 외부 API가 일시적으로 응답하지 않는 경우 화면이 비어 보이지 않도록 명확히 표시된 샘플 자료를 사용합니다.
 

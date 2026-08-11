@@ -1,6 +1,6 @@
 import {
-  Apple, Archive, BookOpen, CircleDotDashed, Earth, FlaskConical,
-  Globe2, LayoutDashboard, Menu, Network, X,
+  Apple, Archive, Atom, BookOpen, Building2, CircleDotDashed, CloudSun, Earth,
+  FlaskConical, Globe2, LayoutDashboard, LibraryBig, Menu, Network, Radio, X,
 } from 'lucide-react'
 import { useState } from 'react'
 import type { ViewKey } from '../types'
@@ -8,9 +8,14 @@ import type { ViewKey } from '../types'
 const navItems: { key: ViewKey; label: string; caption: string; icon: typeof Earth }[] = [
   { key: 'overview', label: '오늘의 세계', caption: 'OVERVIEW', icon: LayoutDashboard },
   { key: 'earth', label: '살아있는 지구', caption: 'PLANET', icon: Earth },
+  { key: 'climate', label: '기후와 대기', caption: 'CLIMATE', icon: CloudSun },
   { key: 'life', label: '생명의 지도', caption: 'BIOSPHERE', icon: FlaskConical },
+  { key: 'molecules', label: '분자의 세계', caption: 'MOLECULES', icon: Atom },
   { key: 'culture', label: '인류의 아카이브', caption: 'CULTURE', icon: BookOpen },
+  { key: 'research', label: '책과 연구', caption: 'RESEARCH', icon: LibraryBig },
+  { key: 'pulse', label: '세계의 관심', caption: 'ATTENTION', icon: Radio },
   { key: 'society', label: '국가의 시간', caption: 'SOCIETY', icon: Globe2 },
+  { key: 'city', label: '도시와 이동', caption: 'URBAN', icon: Building2 },
   { key: 'food', label: '식품 렌즈', caption: 'FOOD', icon: Apple },
   { key: 'knowledge', label: '지식의 관계', caption: 'KNOWLEDGE', icon: Network },
   { key: 'saved', label: '나의 컬렉션', caption: 'COLLECTION', icon: Archive },
@@ -44,7 +49,7 @@ export function Sidebar({ active, onChange }: { active: ViewKey; onChange: (view
         </nav>
 
         <div className="sidebar-foot">
-          <div className="connection-dot"><span /><strong>8개 소스 연결</strong></div>
+          <div className="connection-dot"><span /><strong>17개 소스 연결</strong></div>
           <p>공개 데이터는 각 제공처에서 실시간으로 불러옵니다.</p>
         </div>
       </aside>
