@@ -1,0 +1,9 @@
+{
+  "name": "ORBITA World Data Atlas",
+  "short_name": "ORBITA",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0d1512",
+  "theme_color": "#0d1512",
+  "description": "8개의 공개 데이터 API로 세계를 탐사하는 정적 플랫폼"
+}
